@@ -49,6 +49,7 @@ export default class FluidSimulation {
     try {
       this.setup();
       this.supported = true;
+      if (!this.reducedMotion) this.start();
     } catch (error) {
       if (import.meta.env.DEV) {
         console.warn("Fluid simulation could not start:", error);
@@ -88,7 +89,8 @@ export default class FluidSimulation {
     this.cssHeight = 0;
     this.splatQueue = [];
     this.colorIndex = 0;
-    this.autoTimer = 0.3;
+    this.autoTimer = 1.2;
+    this.burstTimer = 2.5 + Math.random() * 3.5;
     this.autoDir = Math.random() > 0.5 ? 1 : -1;
     this.emitterX = 0.2 + Math.random() * 0.6;
     this.time = 0;
@@ -105,8 +107,6 @@ export default class FluidSimulation {
     this.seed();
     this.step(1 / 60);
     this.render();
-
-    if (!this.reducedMotion) this.start();
   }
 
   sizeCanvas() {
@@ -350,19 +350,46 @@ export default class FluidSimulation {
   }
 
   seed() {
-    for (let i = 0; i < 14; i += 1) {
+    for (let i = 0; i < 4; i += 1) {
       const x = 0.1 + Math.random() * 0.8;
-      const y = 0.1 + Math.random() * 0.8;
+      const y = 0.14 + Math.random() * 0.72;
       const direction = Math.random() > 0.5 ? 1 : -1;
-      const speed = 30 + Math.random() * 46;
-      this.queueSplat(
+      const speed = 12 + Math.random() * 14;
+      this.ribbonSplat(
         x,
         y,
         direction * speed,
-        (Math.random() - 0.5) * 40,
+        (Math.random() - 0.5) * 12,
         PALETTE[i % PALETTE.length],
-        0.002 + Math.random() * 0.003,
-        0.22 + Math.random() * 0.14
+        0.0012 + Math.random() * 0.0006,
+        0.26 + Math.random() * 0.08
+      );
+    }
+  }
+
+  ribbonSplat(x, y, dx, dy, color, radius, intensity) {
+    const segments = 6;
+    const speed = Math.hypot(dx, dy) || 1;
+    const dirX = dx / speed;
+    const dirY = dy / speed;
+    const perpX = -dirY;
+    const perpY = dirX;
+    const length = 0.07 + Math.random() * 0.06;
+    const bend = (Math.random() - 0.5) * 0.03;
+
+    for (let i = 0; i < segments; i += 1) {
+      const t = i / (segments - 1);
+      const offset = (1 - t) * length;
+      const curl = Math.sin(t * Math.PI * 1.5 + Math.random() * 0.3) * bend;
+      const shade = i % 3 === 0 ? this.nextColor() : color;
+      this.queueSplat(
+        x - dirX * offset + perpX * curl,
+        y - dirY * offset + perpY * curl,
+        dx * (0.7 + 0.3 * t),
+        dy * (0.7 + 0.3 * t),
+        shade,
+        radius * (0.58 + 0.45 * t),
+        intensity * (0.38 + 0.62 * t)
       );
     }
   }
@@ -384,27 +411,50 @@ export default class FluidSimulation {
       dx,
       dy,
       this.nextColor(),
-      0.0015 + Math.random() * 0.0018,
-      0.18 + Math.random() * 0.12
+      0.0011 + Math.random() * 0.0009,
+      0.18 + Math.random() * 0.08
     );
   }
 
   burst(x, y) {
-    const count = 12;
+    const count = 10;
     for (let i = 0; i < count; i += 1) {
       const angle = (i / count) * Math.PI * 2 + Math.random() * 0.5;
-      const speed = 110 + Math.random() * 170;
+      const speed = 100 + Math.random() * 90;
       this.queueSplat(
         x,
         y,
         Math.cos(angle) * speed,
         Math.sin(angle) * speed,
         PALETTE[(this.colorIndex + i) % PALETTE.length],
-        0.007 + Math.random() * 0.012,
-        0.3 + Math.random() * 0.2
+        0.003 + Math.random() * 0.004,
+        0.24 + Math.random() * 0.1
       );
     }
-    this.queueSplat(x, y, 0, 0, [0.68, 0.85, 1.0], 0.03, 0.42);
+    this.queueSplat(x, y, 0, 0, PALETTE[5], 0.026, 0.22);
+  }
+
+  ambientBurst() {
+    const x = 0.16 + Math.random() * 0.68;
+    const y = 0.18 + Math.random() * 0.64;
+    const count = 6 + Math.floor(Math.random() * 3);
+    const speed = 24 + Math.random() * 30;
+    const color = this.nextColor();
+
+    for (let i = 0; i < count; i += 1) {
+      const angle = (i / count) * Math.PI * 2 + Math.random() * 0.6;
+      this.queueSplat(
+        x,
+        y,
+        Math.cos(angle) * speed * (0.7 + Math.random() * 0.5),
+        Math.sin(angle) * speed * (0.7 + Math.random() * 0.5),
+        i % 3 === 0 ? this.nextColor() : color,
+        0.003 + Math.random() * 0.0035,
+        0.11 + Math.random() * 0.07
+      );
+    }
+
+    this.queueSplat(x, y, 0, 0, PALETTE[5], 0.018 + Math.random() * 0.018, 0.07);
   }
 
   autoSplats(dt) {
@@ -412,11 +462,24 @@ export default class FluidSimulation {
 
     this.time += dt;
     this.autoTimer -= dt;
+    this.burstTimer -= dt;
+
+    if (this.burstTimer <= 0) {
+      this.ambientBurst();
+      this.burstTimer = 4 + Math.random() * 5;
+    }
+
     if (this.autoTimer > 0) return;
 
-    this.autoTimer = 0.38 + Math.random() * 0.55;
+    this.autoTimer = 1.2 + Math.random() * 1;
 
-    this.emitterX += this.autoDir * (0.05 + Math.random() * 0.1);
+    if (Math.random() < 0.25) {
+      this.emitterX = 0.15 + Math.random() * 0.7;
+      this.autoDir = Math.random() > 0.5 ? 1 : -1;
+    } else {
+      this.emitterX += this.autoDir * (0.018 + Math.random() * 0.017);
+    }
+
     if (this.emitterX > 0.86) {
       this.emitterX = 0.86;
       this.autoDir = -1;
@@ -426,55 +489,53 @@ export default class FluidSimulation {
     }
 
     const y = clamp(
-      0.5 + Math.sin(this.time * 0.55) * 0.26 + (Math.random() - 0.5) * 0.16,
+      0.5 + Math.sin(this.time * 0.3) * 0.2 + (Math.random() - 0.5) * 0.34,
       0.12,
       0.88
     );
 
-    const speed = 34 + Math.random() * 54;
+    const speed = 8 + Math.random() * 8;
     const dx = this.autoDir * speed;
-    const dy = (Math.random() - 0.5) * 34 + Math.sin(this.time * 0.58) * 12;
+    const dy = (Math.random() - 0.5) * 8 + Math.sin(this.time * 0.4) * 5;
     const color = this.nextColor();
-    const radius = 0.0018 + Math.random() * 0.0022;
+    const radius = 0.0011 + Math.random() * 0.0008;
 
-    this.queueSplat(this.emitterX, y, dx, dy, color, radius, 0.22 + Math.random() * 0.1);
+    this.ribbonSplat(this.emitterX, y, dx, dy, color, radius, 0.22 + Math.random() * 0.08);
 
-    const perpX = (-dy / (speed || 1)) * 0.014;
-    const perpY = (dx / (speed || 1)) * 0.014;
     this.queueSplat(
-      this.emitterX + perpX,
-      y + perpY,
-      dx * 0.8,
-      dy * 0.8,
+      this.emitterX - (dx / (speed || 1)) * 0.02,
+      y - (dy / (speed || 1)) * 0.02,
+      dx * 0.4,
+      dy * 0.4,
       color,
-      radius * 1.45,
-      0.16 + Math.random() * 0.08
+      radius * 3.2,
+      0.05 + Math.random() * 0.03
     );
 
-    if (Math.random() < 0.5) {
+    if (Math.random() < 0.4) {
       const x = 0.1 + Math.random() * 0.8;
       const y2 = 0.12 + Math.random() * 0.76;
       const dir = Math.random() > 0.5 ? 1 : -1;
       this.queueSplat(
         x,
         y2,
-        dir * (32 + Math.random() * 42),
-        (Math.random() - 0.5) * 32,
+        dir * (12 + Math.random() * 18),
+        (Math.random() - 0.5) * 16,
         this.nextColor(),
-        0.0018 + Math.random() * 0.0028,
-        0.16 + Math.random() * 0.1
+        0.0009 + Math.random() * 0.0007,
+        0.14 + Math.random() * 0.06
       );
     }
 
-    if (Math.random() < 0.2) {
+    if (Math.random() < 0.12) {
       this.queueSplat(
         0.08 + Math.random() * 0.84,
         0.1 + Math.random() * 0.8,
-        (Math.random() - 0.5) * 24,
-        (Math.random() - 0.5) * 24,
+        (Math.random() - 0.5) * 16,
+        (Math.random() - 0.5) * 16,
         this.nextColor(),
-        0.004 + Math.random() * 0.006,
-        0.06 + Math.random() * 0.05
+        0.003 + Math.random() * 0.003,
+        0.15 + Math.random() * 0.08
       );
     }
   }
@@ -487,7 +548,9 @@ export default class FluidSimulation {
     splat.bind();
     gl.uniform1f(splat.uniforms.aspectRatio, this.canvas.width / this.canvas.height);
 
-    for (const item of this.splatQueue) {
+    const batch = this.running ? Math.min(this.splatQueue.length, 10) : this.splatQueue.length;
+    for (let index = 0; index < batch; index += 1) {
+      const item = this.splatQueue.shift();
       gl.uniform1i(splat.uniforms.uTarget, this.velocity.read.attach(0));
       gl.uniform2f(splat.uniforms.point, item.x, item.y);
       gl.uniform2f(splat.uniforms.uDir, item.dx, item.dy);
@@ -508,8 +571,6 @@ export default class FluidSimulation {
       this.blit(this.dye.write);
       this.dye.swap();
     }
-
-    this.splatQueue.length = 0;
   }
 
   step(dt) {
@@ -531,7 +592,7 @@ export default class FluidSimulation {
     );
     gl.uniform1i(this.vorticity.uniforms.uVelocity, this.velocity.read.attach(0));
     gl.uniform1i(this.vorticity.uniforms.uCurl, this.curlField.attach(1));
-    gl.uniform1f(this.vorticity.uniforms.curl, 30);
+    gl.uniform1f(this.vorticity.uniforms.curl, 18);
     gl.uniform1f(this.vorticity.uniforms.dt, dt);
     this.blit(this.velocity.write);
     this.velocity.swap();
@@ -582,13 +643,13 @@ export default class FluidSimulation {
     gl.uniform1f(this.advection.uniforms.dt, dt);
     gl.uniform1i(this.advection.uniforms.uVelocity, this.velocity.read.attach(0));
     gl.uniform1i(this.advection.uniforms.uSource, this.velocity.read.attach(0));
-    gl.uniform1f(this.advection.uniforms.dissipation, 0.14);
+    gl.uniform1f(this.advection.uniforms.dissipation, 0.12);
     this.blit(this.velocity.write);
     this.velocity.swap();
 
     gl.uniform1i(this.advection.uniforms.uVelocity, this.velocity.read.attach(0));
     gl.uniform1i(this.advection.uniforms.uSource, this.dye.read.attach(1));
-    gl.uniform1f(this.advection.uniforms.dissipation, 0.3);
+    gl.uniform1f(this.advection.uniforms.dissipation, 0.16);
     this.blit(this.dye.write);
     this.dye.swap();
   }

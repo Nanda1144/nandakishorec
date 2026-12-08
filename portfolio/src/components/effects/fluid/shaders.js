@@ -20,6 +20,23 @@ uniform vec2 point;
 uniform vec2 uDir;
 uniform float radius;
 
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float valueNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
 void main() {
   vec2 p = vUv - point;
   p.x *= aspectRatio;
@@ -31,6 +48,11 @@ void main() {
   vec2 local = vec2(dot(p, dir) * stretch, dot(p, perp));
 
   float falloff = exp(-dot(local, local) / radius);
+  float scale = 4.8 / max(sqrt(radius), 0.0001);
+  float seed = dot(point, vec2(57.31, 113.97));
+  float smoke = valueNoise(local * scale + seed);
+  falloff *= mix(0.3, 1.3, smoke);
+
   vec3 base = texture2D(uTarget, vUv).xyz;
   gl_FragColor = vec4(base + falloff * color, 1.0);
 }
@@ -164,10 +186,10 @@ uniform sampler2D uTexture;
 void main() {
   vec3 c = texture2D(uTexture, vUv).rgb;
   float density = max(c.r, max(c.g, c.b));
-  float alpha = smoothstep(0.0, 0.16, density) * 0.94;
+  float alpha = smoothstep(0.0, 0.08, density) * 0.86;
   vec3 hue = c / max(density, 0.0001);
   hue = clamp(hue, 0.0, 1.0);
-  hue = mix(hue, vec3(0.72, 0.87, 1.0), smoothstep(0.65, 1.8, density) * 0.5);
+  hue = mix(hue, vec3(0.4588, 0.749, 1.0), smoothstep(0.55, 1.6, density) * 0.45);
   gl_FragColor = vec4(hue, alpha);
 }
 `;

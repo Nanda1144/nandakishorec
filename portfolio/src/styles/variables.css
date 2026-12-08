@@ -5,12 +5,12 @@
   --section-navy: #0b1730;
   --card-navy: #0d1930;
   --navy-elevated: #111f3b;
-  --royal-blue: #174ea6;
-  --electric-blue: #287bff;
-  --azure: #389bff;
-  --cyan: #00c8f0;
-  --indigo: #625bee;
-  --ice-blue: #9bcbff;
+  --royal-blue: #123a78;
+  --electric-blue: #176bdb;
+  --azure: #287bff;
+  --cyan: #00a6d6;
+  --indigo: #343c9c;
+  --ice-blue: #75bfff;
 
   /* Text */
   --text: #eaf2ff;
@@ -24,7 +24,7 @@
   --tangerine: var(--electric-blue);
   --orange: var(--electric-blue);
   --peach: var(--ice-blue);
-  --apricot: #6fa8ff;
+  --apricot: #75bfff;
   --blush: var(--indigo);
 
   --ivory: var(--night);
@@ -38,9 +38,9 @@
   --on-accent: #04101f;
 
   /* Lines & glass */
-  --line: rgba(56, 155, 255, 0.14);
-  --line-strong: rgba(56, 155, 255, 0.28);
-  --line-bright: rgba(0, 200, 240, 0.42);
+  --line: rgba(40, 123, 255, 0.14);
+  --line-strong: rgba(40, 123, 255, 0.28);
+  --line-bright: rgba(0, 166, 214, 0.42);
   --glass: rgba(8, 15, 32, 0.74);
   --glass-strong: rgba(8, 15, 32, 0.9);
   --surface: rgba(13, 25, 48, 0.58);
@@ -48,15 +48,15 @@
   --surface-raised: rgba(17, 31, 59, 0.82);
 
   /* Accents */
-  --gradient-warm: linear-gradient(135deg, #00c8f0 0%, #287bff 46%, #625bee 100%);
+  --gradient-warm: linear-gradient(135deg, #00a6d6 0%, #176bdb 48%, #343c9c 100%);
   --gradient-warm-soft: linear-gradient(
     135deg,
-    rgba(0, 200, 240, 0.22) 0%,
+    rgba(0, 166, 214, 0.22) 0%,
     rgba(40, 123, 255, 0.16) 50%,
-    rgba(98, 91, 238, 0.14) 100%
+    rgba(52, 60, 156, 0.14) 100%
   );
   --gradient-ink: linear-gradient(145deg, #111f3b 0%, #0b1730 55%, #050b18 100%);
-  --gradient-blue-text: linear-gradient(100deg, #9bcbff 0%, #389bff 45%, #00c8f0 100%);
+  --gradient-blue-text: linear-gradient(100deg, #75bfff 0%, #287bff 45%, #00a6d6 100%);
 
   /* Shadows */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
@@ -64,8 +64,8 @@
   --shadow-md: 0 24px 60px -34px rgba(0, 0, 0, 0.72);
   --shadow-lg: 0 40px 90px -44px rgba(0, 0, 0, 0.82);
   --shadow-warm: 0 18px 50px -22px rgba(40, 123, 255, 0.46);
-  --glow-blue: 0 0 0 1px rgba(56, 155, 255, 0.1), 0 24px 70px -38px rgba(40, 123, 255, 0.72);
-  --glow-cyan: 0 0 40px rgba(0, 200, 240, 0.14);
+  --glow-blue: 0 0 0 1px rgba(40, 123, 255, 0.1), 0 24px 70px -38px rgba(40, 123, 255, 0.72);
+  --glow-cyan: 0 0 40px rgba(0, 166, 214, 0.14);
 
   /* Radii */
   --r-xs: 10px;

@@ -103,50 +103,71 @@ ol {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--ivory);
+  opacity: 0.52;
+  background:
+    linear-gradient(112deg, #050b18 0%, #080f20 34%, #123a78 56%, #080f20 78%, #050b18 100%);
+  background-size: 180% 180%;
+  animation: fluidFallbackDrift 44s var(--ease-soft) infinite alternate;
 }
 
 .fluid-fallback::before,
 .fluid-fallback::after {
   content: "";
   position: absolute;
-  width: 72vw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(72px);
-  opacity: 0.72;
+  inset: -36%;
+  filter: blur(64px);
   will-change: transform;
 }
 
 .fluid-fallback::before {
-  top: -22%;
-  left: -18%;
-  background: radial-gradient(circle, rgba(40, 123, 255, 0.55), transparent 66%);
-  animation: fluidFallbackA 22s var(--ease-soft) infinite alternate;
+  background: linear-gradient(
+    118deg,
+    transparent 8%,
+    rgba(23, 107, 219, 0.2) 28%,
+    rgba(0, 166, 214, 0.14) 42%,
+    transparent 56%,
+    rgba(52, 60, 156, 0.18) 72%,
+    transparent 88%
+  );
+  animation: fluidFallbackShearA 58s linear infinite alternate;
 }
 
 .fluid-fallback::after {
-  right: -20%;
-  bottom: -26%;
-  background: radial-gradient(circle, rgba(0, 200, 240, 0.45), transparent 66%);
-  animation: fluidFallbackB 28s var(--ease-soft) infinite alternate;
+  background: linear-gradient(
+    72deg,
+    transparent 12%,
+    rgba(117, 191, 255, 0.12) 34%,
+    transparent 50%,
+    rgba(18, 58, 120, 0.26) 68%,
+    transparent 86%
+  );
+  animation: fluidFallbackShearB 70s linear infinite alternate;
 }
 
-@keyframes fluidFallbackA {
+@keyframes fluidFallbackDrift {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
+    background-position: 0% 50%;
   }
   to {
-    transform: translate3d(12vw, 10vh, 0) scale(1.16);
+    background-position: 100% 50%;
   }
 }
 
-@keyframes fluidFallbackB {
+@keyframes fluidFallbackShearA {
   from {
-    transform: translate3d(0, 0, 0) scale(1.08);
+    transform: translate3d(-8%, -3%, 0) skewY(-4deg) scale(1.08);
   }
   to {
-    transform: translate3d(-14vw, -8vh, 0) scale(0.94);
+    transform: translate3d(8%, 3%, 0) skewY(5deg) scale(1.18);
+  }
+}
+
+@keyframes fluidFallbackShearB {
+  from {
+    transform: translate3d(7%, 4%, 0) skewY(3deg) scale(1.14);
+  }
+  to {
+    transform: translate3d(-7%, -4%, 0) skewY(-5deg) scale(1.04);
   }
 }
 
@@ -301,15 +322,15 @@ ol {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, rgba(40, 123, 255, 0.3), rgba(0, 200, 240, 0.16));
+  background: linear-gradient(135deg, rgba(40, 123, 255, 0.3), rgba(0, 166, 214, 0.16));
   border-color: var(--line-strong);
   color: var(--ink);
   box-shadow: var(--shadow-warm);
 }
 
 .btn--primary:hover {
-  background: linear-gradient(135deg, rgba(40, 123, 255, 0.44), rgba(0, 200, 240, 0.26));
-  border-color: rgba(0, 200, 240, 0.55);
+  background: linear-gradient(135deg, rgba(40, 123, 255, 0.44), rgba(0, 166, 214, 0.26));
+  border-color: rgba(0, 166, 214, 0.55);
   box-shadow: 0 22px 55px -22px rgba(40, 123, 255, 0.75);
   transform: translateY(-2px);
 }
@@ -332,7 +353,7 @@ ol {
 
 .btn--ghost:hover {
   background: #0d1930;
-  border-color: rgba(56, 155, 255, 0.3);
+  border-color: rgba(40, 123, 255, 0.3);
 }
 
 .btn--sm {
@@ -365,9 +386,9 @@ ol {
 }
 
 .pill--live {
-  border-color: rgba(0, 200, 240, 0.28);
-  background: rgba(0, 200, 240, 0.09);
-  color: #9bcbff;
+  border-color: rgba(0, 166, 214, 0.28);
+  background: rgba(0, 166, 214, 0.09);
+  color: #75bfff;
 }
 
 .tag {
@@ -386,7 +407,7 @@ ol {
 
 .tag:hover {
   border-color: rgba(40, 123, 255, 0.4);
-  background: rgba(0, 200, 240, 0.16);
+  background: rgba(0, 166, 214, 0.16);
   color: var(--ink);
 }
 
@@ -397,8 +418,8 @@ ol {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #00c8f0;
-  box-shadow: 0 0 0 3px rgba(0, 200, 240, 0.16);
+  background: #00a6d6;
+  box-shadow: 0 0 0 3px rgba(0, 166, 214, 0.16);
 }
 
 .status-dot::after {
@@ -406,7 +427,7 @@ ol {
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 200, 240, 0.5);
+  border: 1px solid rgba(0, 166, 214, 0.5);
   animation: statusPulse 2.6s var(--ease-soft) infinite;
 }
 
@@ -462,7 +483,7 @@ ol {
   font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  box-shadow: inset 0 0 0 1px rgba(155, 203, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(117, 191, 255, 0.08);
   transition: transform var(--dur) var(--ease);
 }
 
@@ -503,11 +524,11 @@ ol {
   gap: 0.5rem;
   padding: 0.4rem 0.8rem;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(0, 200, 240, 0.2);
-  background: rgba(0, 200, 240, 0.07);
+  border: 1px solid rgba(0, 166, 214, 0.2);
+  background: rgba(0, 166, 214, 0.07);
   font-size: 0.72rem;
   font-weight: 600;
-  color: #9bcbff;
+  color: #75bfff;
   white-space: nowrap;
 }
 

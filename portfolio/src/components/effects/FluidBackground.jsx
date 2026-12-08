@@ -15,11 +15,17 @@ export default function FluidBackground() {
     const sim = new FluidSimulation(canvas, { reducedMotion });
 
     if (!sim.supported) {
+      document.documentElement.dataset.fluid = "fallback";
       setSupported(false);
-      return;
+      return () => {
+        delete document.documentElement.dataset.fluid;
+      };
     }
 
+    document.documentElement.dataset.fluid = "webgl";
+
     let previous = null;
+    let lastPointer = 0;
     let touchDown = null;
     let resizeTimer = 0;
 
@@ -55,11 +61,15 @@ export default function FluidBackground() {
 
       const magnitude = Math.hypot(dx, dy);
       if (magnitude < 0.5) return;
-      if (magnitude > 170) {
-        const scale = 170 / magnitude;
+      if (magnitude > 320) {
+        const scale = 320 / magnitude;
         dx *= scale;
         dy *= scale;
       }
+
+      const now = performance.now();
+      if (now - lastPointer < 34) return;
+      lastPointer = now;
 
       sim.pointerSplat(x, y, dx, dy);
     };
@@ -113,6 +123,7 @@ export default function FluidBackground() {
     const onContextLost = (event) => {
       event.preventDefault();
       sim.stop();
+      document.documentElement.dataset.fluid = "fallback";
       setSupported(false);
     };
 
@@ -139,6 +150,7 @@ export default function FluidBackground() {
       window.removeEventListener("scroll", updateOpacity);
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onContextLost);
+      delete document.documentElement.dataset.fluid;
       sim.dispose();
     };
   }, []);
