@@ -102,12 +102,52 @@ ol {
 .fluid-fallback {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(42vw 42vw at 16% 18%, rgba(56, 155, 255, 0.34), transparent 66%),
-    radial-gradient(38vw 38vw at 82% 24%, rgba(40, 123, 255, 0.24), transparent 64%),
-    radial-gradient(50vw 50vw at 58% 82%, rgba(0, 200, 240, 0.26), transparent 68%),
-    var(--ivory);
-  filter: blur(10px);
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.fluid-fallback::before,
+.fluid-fallback::after {
+  content: "";
+  position: absolute;
+  width: 72vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.72;
+  will-change: transform;
+}
+
+.fluid-fallback::before {
+  top: -22%;
+  left: -18%;
+  background: radial-gradient(circle, rgba(40, 123, 255, 0.55), transparent 66%);
+  animation: fluidFallbackA 22s var(--ease-soft) infinite alternate;
+}
+
+.fluid-fallback::after {
+  right: -20%;
+  bottom: -26%;
+  background: radial-gradient(circle, rgba(0, 200, 240, 0.45), transparent 66%);
+  animation: fluidFallbackB 28s var(--ease-soft) infinite alternate;
+}
+
+@keyframes fluidFallbackA {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(12vw, 10vh, 0) scale(1.16);
+  }
+}
+
+@keyframes fluidFallbackB {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(-14vw, -8vh, 0) scale(0.94);
+  }
 }
 
 .page-grain {
@@ -139,17 +179,17 @@ ol {
 .section--tint {
   background: linear-gradient(
     180deg,
-    rgba(11, 23, 48, 0.58) 0%,
-    rgba(8, 15, 32, 0.88) 24%,
-    rgba(8, 15, 32, 0.88) 76%,
-    rgba(11, 23, 48, 0.58) 100%
+    rgba(11, 23, 48, 0.42) 0%,
+    rgba(8, 15, 32, 0.67) 24%,
+    rgba(8, 15, 32, 0.67) 76%,
+    rgba(11, 23, 48, 0.42) 100%
   );
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
 .section--solid {
-  background: rgba(8, 15, 32, 0.9);
+  background: rgba(8, 15, 32, 0.74);
 }
 
 /* ---------- type utilities ---------- */

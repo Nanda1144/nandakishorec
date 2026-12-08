@@ -326,6 +326,26 @@
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 
+.hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  z-index: -1;
+  background: radial-gradient(
+    72% 68% at 42% 46%,
+    rgba(5, 11, 24, 0.78) 0%,
+    rgba(5, 11, 24, 0.5) 48%,
+    transparent 78%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -859,6 +879,49 @@
   background: var(--orange);
   transform: translateX(-50%);
   animation: scrollDot 1.8s var(--ease-soft) infinite;
+}
+
+.fluid-hint {
+  position: fixed;
+  right: clamp(1.25rem, 4vw, 3rem);
+  bottom: 1.5rem;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.fluid-hint-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(5, 11, 24, 0.58);
+  color: var(--ice-blue);
+  backdrop-filter: blur(8px);
+}
+
+.fluid-hint-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.fluid-hint-text::after {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  margin-left: 0.65rem;
+  vertical-align: middle;
+  background: linear-gradient(90deg, rgba(0, 200, 240, 0.65), transparent);
 }
 
 /* ============================================================
@@ -1697,6 +1760,23 @@
   background: linear-gradient(180deg, transparent, var(--project-accent), transparent);
   opacity: 0.75;
   z-index: 3;
+}
+
+.project-feature--showcase {
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .project-feature--showcase:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--project-accent) 48%, transparent);
+    box-shadow:
+      0 46px 110px -54px rgba(0, 0, 0, 0.94),
+      0 0 74px -28px color-mix(in srgb, var(--project-accent) 65%, transparent);
+  }
 }
 
 .project-feature--showcase .project-media {

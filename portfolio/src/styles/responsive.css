@@ -153,6 +153,10 @@
     display: none;
   }
 
+  .fluid-hint {
+    display: none;
+  }
+
   .about-pillars {
     grid-template-columns: 1fr 1fr;
   }
@@ -481,5 +485,10 @@
 
   .contact-link {
     padding: 0.65rem 0.7rem;
+  }
+}
+@media (hover: none) {
+  .fluid-hint {
+    display: none;
   }
 }

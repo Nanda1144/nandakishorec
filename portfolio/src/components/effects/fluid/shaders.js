@@ -164,10 +164,10 @@ uniform sampler2D uTexture;
 void main() {
   vec3 c = texture2D(uTexture, vUv).rgb;
   float density = max(c.r, max(c.g, c.b));
-  float alpha = smoothstep(0.0, 0.24, density) * 0.82;
+  float alpha = smoothstep(0.0, 0.16, density) * 0.94;
   vec3 hue = c / max(density, 0.0001);
   hue = clamp(hue, 0.0, 1.0);
-  hue = mix(hue, vec3(0.72, 0.87, 1.0), smoothstep(0.75, 1.8, density) * 0.45);
+  hue = mix(hue, vec3(0.72, 0.87, 1.0), smoothstep(0.65, 1.8, density) * 0.5);
   gl_FragColor = vec4(hue, alpha);
 }
 `;

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MousePointer2 } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa6";
 import { profile } from "../data/profile";
@@ -39,6 +39,28 @@ const chips = [
 ];
 
 export default function Home() {
+  const [showFluidHint, setShowFluidHint] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShowFluidHint(false);
+      return;
+    }
+
+    const events = ["pointermove", "wheel", "touchstart", "keydown"];
+    const dismiss = () => {
+      setShowFluidHint(false);
+      events.forEach((event) => window.removeEventListener(event, dismiss));
+    };
+    const timer = window.setTimeout(dismiss, 7000);
+
+    events.forEach((event) => window.addEventListener(event, dismiss, { passive: true }));
+    return () => {
+      window.clearTimeout(timer);
+      events.forEach((event) => window.removeEventListener(event, dismiss));
+    };
+  }, []);
+
   return (
     <section id="home" className="hero" aria-labelledby="hero-title">
       <div className="container hero-grid">
@@ -179,6 +201,15 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {showFluidHint ? (
+        <div className="fluid-hint" aria-hidden="true">
+          <span className="fluid-hint-icon">
+            <MousePointer2 />
+          </span>
+          <span className="fluid-hint-text">Move to stir the current</span>
+        </div>
+      ) : null}
 
       <a className="hero-scroll" href="#about" aria-label="Scroll to about section">
         Scroll <span aria-hidden="true" />
