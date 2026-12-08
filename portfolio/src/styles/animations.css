@@ -1,0 +1,151 @@
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+@keyframes statusPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes dropdownIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+@keyframes roleIn {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes caretBlink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes portraitGlow {
+  0% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  100% { transform: translate3d(6%, 6%, 0) scale(1.15); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes scrollDot {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  70% { transform: translate(-50%, 10px); opacity: 0; }
+  100% { transform: translate(-50%, 0); opacity: 0; }
+}
+
+@keyframes expandIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes contactDrift {
+  0% { transform: translate3d(-4%, 0, 0) scale(1); }
+  100% { transform: translate3d(4%, 4%, 0) scale(1.1); }
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroPortrait {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================================
+   SCROLL REVEALS
+   ============================================================ */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 900ms var(--ease),
+    transform 900ms var(--ease);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-ready [data-reveal="fade"] {
+  transform: none;
+}
+
+.reveal-ready [data-reveal="left"] {
+  transform: translateX(-32px);
+}
+
+.reveal-ready [data-reveal="right"] {
+  transform: translateX(32px);
+}
+
+.reveal-ready [data-reveal="scale"] {
+  transform: scale(0.96);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ============================================================
+   HERO ENTRANCE
+   ============================================================ */
+.hero-enter {
+  opacity: 0;
+  animation: heroRise 850ms var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.hero-enter-portrait {
+  opacity: 0;
+  animation: heroPortrait 1000ms var(--ease) forwards;
+  animation-delay: 260ms;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-ready [data-reveal],
+  .hero-enter,
+  .hero-enter-portrait {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .status-dot::after,
+  .portrait::before,
+  .hero-visual::before,
+  .contact-panel::before {
+    animation: none !important;
+  }
+
+  .floating-chip {
+    animation: none !important;
+  }
+}
